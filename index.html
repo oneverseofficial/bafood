@@ -5,9 +5,10 @@
 <div id="formBox"><div id="formCard"><h3>📝 Order ki tafseel</h3>
 <input id="cname" placeholder="Aapka Naam *">
 <input id="cphone" type="tel" placeholder="Phone Number *">
-<select id="ctype" onchange="document.getElementById('caddress').style.display=this.value=='Delivery'?'block':'none'"><option>Delivery</option><option>Pickup (Khud le kar jaunga)</option></select>
+<select id="ctype" onchange="document.getElementById('caddress').style.display=this.value=='Delivery'?'block':'none';document.getElementById('dcNote').style.display=this.value=='Delivery'?'block':'none'"><option>Delivery</option><option>Pickup (Khud le kar jaunga)</option></select>
 <textarea id="caddress" placeholder="Poora Address *" rows="3"></textarea>
 <div id="summary" style="color:#f7b500;font-weight:bold;margin:10px 0"></div>
+<div id="dcNote" style="color:#fff;font-size:14px;margin:5px 0">Note: DC will be added in hardcopy bill.</div>
 <button class="confirm" onclick="confirmOrder()">✅ Order Confirm Karo</button>
 <button class="cancel" onclick="document.getElementById('formBox').style.display='none'">Wapas Jao</button>
 </div></div>
@@ -32,6 +33,6 @@ if(type=='Delivery'&&!address){alert('Address likhna lazmi hai');return}
 let r=total();let m='Assalamualaikum! Mujhe order karna hai:\n\n';
 for(let k in cart){m+='- '+k+' x'+cart[k].q+' = Rs '+(cart[k].p*cart[k].q)+'\n'}
 m+='\nTotal: Rs '+r.t+'\n\nNaam: '+name+'\nPhone: '+phone+'\nOrder Type: '+type;
-if(type=='Delivery'){m+='\nAddress: '+address}
+if(type=='Delivery'){m+='\nAddress: '+address+'\n\nNote: DC will be added in hardcopy bill.'}
 location.href='https://wa.me/923292003901?text='+encodeURIComponent(m)}
 </script></body></html>
